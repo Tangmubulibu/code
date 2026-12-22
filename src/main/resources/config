@@ -1,0 +1,67 @@
+# ============================================================
+# Code 配置文件
+# 位置：src/main/resources/config（与 application.yml 同目录）
+# 文件名在 CodeConfigLoader.CONFIG_FILE_NAME 中定义
+# 修改后重新构建 / 重启项目生效
+# 格式：key: value（YAML），# 开头为注释
+# ============================================================
+
+# 生成代码的包名（必填），例如 com.example.demo
+packageName: com.code
+
+# 默认模块名（生成确认页面中必填，可修改）；最终包名 = packageName.moduleName
+moduleName: text
+
+# 生成文件注释中的作者
+author: code
+
+# 确认页面“地址”的默认值（Controller 的接口地址，即 @RequestMapping 的路径）
+# 默认：表名小驼峰 + "/"（如 sys_user -> sysUser/）
+# 可用变量：${className} 表名小驼峰、${ClassName} 表名大驼峰、${tableName} 原表名
+apiPath: '${className}/'
+
+# 数据库连接配置（必填）
+database:
+  # JDBC 连接地址
+  url: jdbc:mysql://localhost:3306/code?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useInformationSchema=true&nullCatalogMeansCurrent=true
+  # 数据库用户名
+  username: root
+  # 数据库密码（没有则写 ""）
+  password: ""
+  # 可选；留空则根据 url 自动推断驱动
+  driverClassName: ""
+
+# 输出配置
+output:
+  # 默认生成方式（生成确认页面中可修改）：
+  #   zip       —— 浏览器下载 zip 压缩包
+  #   directory —— 直接生成到项目路径指定的目录
+  mode: zip
+  # 目标项目根路径（自定义路径的默认值，生成确认页面中可修改）
+  # 生成 Java 代码时会自动拼上 src/main/java/，Mapper XML 会生成到对应 mapper 包下的 xml 目录（src/main/java/<包路径>/mapper/xml/）
+  # 绝对路径直接使用，如 D:/projects/demo；相对路径从项目启动目录解析，目录不存在会自动创建
+  # 留空则默认使用当前项目目录（即启动目录，如从 E:\Desktop\code 启动则为该目录）
+  path: ""
+
+# 代码模板配置：可配置多个
+# template：src/main/resources 下的模板文件路径（当前使用 mybatis 目录，mybatisPlus 目录预留）
+# path：生成文件的输出路径模板，可使用 ${packagePath}、${ClassName}、${tableName} 等变量
+templates:
+  # 实体类 Bean
+  - template: mybatis/Bean.java.ftl
+    path: 'src/main/java/${packagePath}/bean/${ClassName}.java'
+  # Controller
+  - template: mybatis/Controller.java.ftl
+    path: 'src/main/java/${packagePath}/controller/${ClassName}Controller.java'
+  # Service 接口
+  - template: mybatis/Service.java.ftl
+    path: 'src/main/java/${packagePath}/service/${ClassName}Service.java'
+  # Service 实现类
+  - template: mybatis/ServiceImpl.java.ftl
+    path: 'src/main/java/${packagePath}/service/impl/${ClassName}ServiceImpl.java'
+  # Mapper 接口
+  - template: mybatis/Mapper.java.ftl
+    path: 'src/main/java/${packagePath}/mapper/${ClassName}Mapper.java'
+  # Mapper XML
+  - template: mybatis/Mapper.xml.ftl
+    path: 'src/main/java/${packagePath}/mapper/xml/${ClassName}Mapper.xml'

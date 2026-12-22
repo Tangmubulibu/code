@@ -1,0 +1,10 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: code
+
+# 代码生成相关配置（包名、数据库连接、作者、输出方式与目录、模板列表）
+# 统一放在同目录的 config 文件中：src/main/resources/config
+# 配置文件名由 CodeConfigLoader.CONFIG_FILE_NAME 指定

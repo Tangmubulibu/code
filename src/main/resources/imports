@@ -1,0 +1,19 @@
+# ============================================================
+# 模板固定 import 配置文件
+# 位置：src/main/resources/imports（与 application.yml、config 同目录）
+# 作用：生成代码时，把下面配置的 import 语句自动插入到对应模板的 package 声明之后
+#       （已存在的 import 不会重复添加；XML 等没有 package 声明的模板不处理）
+# 文件名在 TemplateImportConfigLoader.IMPORTS_FILE_NAME 中定义
+#
+# 格式：
+#   key：模板名，与 config 中 templates[].template 一致（如 mybatis/ServiceImpl.java.ftl）
+#        也可以只写模板文件名（如 ServiceImpl.java.ftl），对该文件名的模板都生效
+#   value：固定 import 的完整类名列表（写全限定名即可，会自动补成 import xxx;）
+# 修改后重新构建 / 重启项目生效
+# ============================================================
+
+# ServiceImpl 模板使用了 MapUtils（Map 工具类），默认引入
+mybatis/ServiceImpl.java.ftl:
+  - org.apache.commons.collections.MapUtils
+
+# Controller 模板直接返回 Service 结果，不再使用 RespData 包装，因此不需要固定 import
